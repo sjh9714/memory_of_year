@@ -1,19 +1,22 @@
 # Memory of Year
 
-Memory of Year는 **멋쟁이사자처럼 12기 팀 멋삼핑에서 7인 팀 프로젝트로 진행한** 앨범, 편지, 사진, 스티커 관리 서비스의 Spring Boot REST API 백엔드입니다. JWT 인증, S3 파일 업로드, MySQL/H2 실행 환경, Swagger 문서, k6 부하 테스트 스크립트를 포함합니다.
+Memory of Year는 2024년 공개 협업 저장소에서 시작한 앨범, 편지, 사진 관리 서비스의 Spring Boot REST API 백엔드입니다. JWT 인증, S3 파일 업로드, MySQL/H2 실행 환경, Swagger 문서, k6 부하 테스트 스크립트를 포함합니다.
 
 ## 프로젝트 맥락
 
-이 저장소는 개인 토이 프로젝트가 아니라, 기획·디자인·프론트엔드·백엔드가 함께 역할을 나누어 만든 팀 프로젝트입니다. 백엔드 관점에서는 인증, 앨범/편지/사진/스티커 API, S3 연동, 성능 테스트와 N+1 개선 사례를 포트폴리오 중심으로 정리했습니다.
+원본 저장소의 공개 커밋으로 본인의 인증·앨범·편지·사진 기반 작업을 확인할 수 있습니다. 현재 저장소의 2026년 리팩터링과 테스트 보강은 당시 협업 기간과 분리합니다. 자세한 근거는 [`PROVENANCE.md`](PROVENANCE.md)에 정리했습니다.
 
 | 구분 | 내용 |
 | --- | --- |
-| 진행 과정 | 멋쟁이사자처럼 12기 |
-| 팀 | 멋삼핑 |
-| 팀 구성 | 7명: 디자인 1명, 프론트엔드 2명, 백엔드 4명 |
-| 백엔드 범위 | REST API, JWT 인증, S3 업로드, DB 조회 최적화, k6 부하 테스트 |
+| 공개 원본 | [`2024GanzithonPYTHON/7_Ganzi_BackEnd`](https://github.com/2024GanzithonPYTHON/7_Ganzi_BackEnd) |
+| 2024 본인 기여 | 인증, 앨범, 편지, 사진의 백엔드 기반 |
+| 2026 후속 작업 | 리팩터링, 테스트, MySQL/Docker, 문서 보강 |
+| 주장 경계 | 팀 규모·배포·실사용자 수는 공개 근거 없이 주장하지 않음 |
 
 ## 서비스 화면
+
+아래 화면은 저장소 소유자가 확인한 당시 프론트엔드 데모 맥락입니다. 현재 저장소에 프론트엔드
+소스나 공개 배포가 있음을 뜻하지 않습니다.
 
 <table>
   <tr>
@@ -61,7 +64,7 @@ Memory of Year는 **멋쟁이사자처럼 12기 팀 멋삼핑에서 7인 팀 프
 | Persistence | Spring Data JPA, MySQL 8, H2 |
 | Storage | AWS SDK S3 |
 | API Docs | springdoc-openapi |
-| Test / Quality | JUnit 5, Spring Security Test, JaCoCo, k6 |
+| Test / Quality | JUnit 5, Spring Security Test, MySQL Testcontainers, MockWebServer S3 boundary, JaCoCo, k6 |
 | Infra | Docker, Docker Compose, Gradle |
 
 ## 구조
@@ -123,26 +126,13 @@ k6 run load-test/03-album-get.js
 k6 run load-test/04-letters.js
 ```
 
-### 부하 테스트 결과
+### 검증 경계
 
-원본 README에 남아 있던 k6 측정값 기준입니다.
-
-| API | VU | RPS | p95 | 실패율 |
-| --- | --- | --- | --- | --- |
-| 회원가입 | 10 | 16.5 | 115ms | 0% |
-| 로그인 | 20 | 49.7 | 116ms | 0% |
-| 앨범 조회 | 30 | 143.7 | 12.9ms | 0% |
-| 편지 목록 (30개) | 20 | 96.7 | 13.8ms | 0% |
-
-### N+1 개선 기록
-
-편지 30개와 `photoCount`를 함께 조회할 때, 사진 수 계산을 서브쿼리 기반 조회로 바꿔 쿼리 수와 응답 시간을 줄였습니다.
-
-| 구분 | Before | After |
-| --- | --- | --- |
-| DB 쿼리 | 31회 (1+N) | 1회 |
-| p95 | 22.8ms | 13.8ms (40% 개선) |
-| 평균 | 11.5ms | 6.7ms (42% 개선) |
+- `load-test/`는 재실행 가능한 시나리오 입력입니다.
+- raw 결과와 실행 환경이 함께 보존되지 않은 과거 수치는 공개 측정값으로 사용하지 않습니다.
+- `LetterRepository`의 photo count 서브쿼리와 테스트는 현재 조회 경로를 검증하지만 과거 대비 성능 개선율을 증명하지 않습니다.
+- MySQL Testcontainers 테스트는 실제 MySQL dialect의 소유권·연관 조회 경계를 검증합니다.
+- S3 HTTP boundary 테스트는 AWS SDK가 생성하는 요청과 응답 parsing을 검증하며 실제 AWS 운영 이력은 아닙니다.
 
 ## 참고 사항
 

@@ -6,6 +6,7 @@ import com.demo.album.entity.User;
 import com.demo.album.exception.ResourceNotFoundException;
 import com.demo.album.repository.AlbumRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,10 +39,15 @@ public class AlbumService {
         return albumRepository.save(album);
     }
 
-    /** 앨범 부분 수정 (title, albumColor, visibility, stickerUrl만 반영) */
-    public Album updateAlbum(Long albumId, Map<String, Object> updates) {
+    /** 소유자만 앨범의 title, albumColor, visibility, stickerUrl을 수정할 수 있다. */
+    @Transactional
+    public Album updateAlbum(Long albumId, Long requesterId, Map<String, Object> updates) {
         Album album = albumRepository.findById(albumId)
                 .orElseThrow(() -> new ResourceNotFoundException("앨범", albumId));
+
+        if (!album.getOwner().getUserId().equals(requesterId)) {
+            throw new AccessDeniedException("앨범 소유자만 수정할 수 있습니다.");
+        }
 
         if (updates.containsKey("title")) {
             album.setTitle((String) updates.get("title"));
