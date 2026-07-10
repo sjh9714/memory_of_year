@@ -109,9 +109,12 @@ public class AlbumController {
     })
     public ResponseEntity<ApiResponse<Album>> updateAlbum(
             @Parameter(description = "업데이트할 앨범의 ID", required = true) @PathVariable Long albumId,
-            @Parameter(description = "업데이트할 필드와 값", required = true) @RequestBody Map<String, Object> updates) {
+            @Parameter(description = "업데이트할 필드와 값", required = true) @RequestBody Map<String, Object> updates,
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-        Album updated = albumService.updateAlbum(albumId, updates);
+        User user = userService.findByUsername(userDetails.getUsername())
+                .orElseThrow(() -> new ResourceNotFoundException("사용자를 찾을 수 없습니다."));
+        Album updated = albumService.updateAlbum(albumId, user.getUserId(), updates);
         return ResponseEntity.ok(ApiResponse.success(updated));
     }
 }

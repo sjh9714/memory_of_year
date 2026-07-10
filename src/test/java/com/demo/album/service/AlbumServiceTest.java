@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -110,7 +111,7 @@ class AlbumServiceTest {
             when(albumRepository.findById(1L)).thenReturn(Optional.of(album));
             when(albumRepository.save(any(Album.class))).thenAnswer(i -> i.getArgument(0));
 
-            Album result = albumService.updateAlbum(1L, Map.of("title", "새제목"));
+            Album result = albumService.updateAlbum(1L, 1L, Map.of("title", "새제목"));
 
             assertThat(result.getTitle()).isEqualTo("새제목");
             verify(albumRepository).save(album);
@@ -121,9 +122,23 @@ class AlbumServiceTest {
         void notFound() {
             when(albumRepository.findById(999L)).thenReturn(Optional.empty());
 
-            assertThatThrownBy(() -> albumService.updateAlbum(999L, Map.of("title", "x")))
+            assertThatThrownBy(() -> albumService.updateAlbum(999L, 1L, Map.of("title", "x")))
                     .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessageContaining("앨범");
+        }
+
+        @Test
+        @DisplayName("타인은 앨범을 수정할 수 없음")
+        void otherUserCannotUpdate() {
+            Album album = createAlbum(1L, 1L);
+            when(albumRepository.findById(1L)).thenReturn(Optional.of(album));
+
+            assertThatThrownBy(() -> albumService.updateAlbum(1L, 2L, Map.of("title", "탈취")))
+                    .isInstanceOf(AccessDeniedException.class)
+                    .hasMessageContaining("소유자");
+
+            assertThat(album.getTitle()).isEqualTo("제목");
+            verify(albumRepository, never()).save(any());
         }
     }
 
