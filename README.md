@@ -6,32 +6,18 @@
 
 | 항목 | 내용 |
 |---|---|
-| 배경 · 기간 | 멋쟁이사자처럼 대학 12기 데모데이 (7인 팀 · 2024.03 ~ 2024.12) + 2026 경계 재검증 |
-| 내 담당 범위 | 회원가입/JWT 인증 · 앨범/편지/S3 사진 API 기반 · AWS 배포(2024) / 소유권 · MySQL · S3 테스트 보강(2026) |
-| 핵심 기술 | Java 17 · Spring Boot · Spring Security · JWT · JPA · MySQL · AWS S3 · Testcontainers · MockWebServer |
+| 배경 | 멋쟁이사자처럼 대학 12기 데모데이 (7인 팀 · 2024.03 ~ 2024.12) + 2026 경계 재검증 |
+| 담당 | 회원가입/JWT 인증 · 앨범/편지/S3 사진 API 기반 · AWS 배포(2024) / 소유권 · MySQL · S3 테스트 보강(2026) |
+| 기술 | Java 17 · Spring Boot · Spring Security · JWT · JPA · MySQL · AWS S3 · Testcontainers · MockWebServer |
 
 ## 실제 데모 화면 (2024 팀 시연)
 
 <table>
   <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/29880bf4-fe0b-4d6e-8473-3ffd1f1deaaf" alt="Memory of Year 시작 화면" width="280"><br>
-      <strong>서비스 시작</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/e109d07f-ef0c-4594-ad6b-9a2661512717" alt="Memory of Year 회원가입과 로그인 화면" width="280"><br>
-      <strong>회원가입 · JWT 로그인</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/a6753028-b951-4c40-8da6-1b573d482818" alt="Memory of Year 앨범 생성 화면" width="280"><br>
-      <strong>앨범 생성 · 사진 업로드</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/17f478c4-8d78-4df3-9562-41607eef195d" alt="Memory of Year 편지 작성 화면" width="280"><br>
-      <strong>편지 작성</strong>
-    </td>
+    <td align="center" width="25%"><img src="https://github.com/user-attachments/assets/29880bf4-fe0b-4d6e-8473-3ffd1f1deaaf" alt="Memory of Year 시작 화면" width="180" /><br/><sub><b>1. 서비스 시작</b></sub></td>
+    <td align="center" width="25%"><img src="https://github.com/user-attachments/assets/e109d07f-ef0c-4594-ad6b-9a2661512717" alt="Memory of Year 회원가입과 로그인 화면" width="180" /><br/><sub><b>2. 회원가입 · 로그인</b></sub></td>
+    <td align="center" width="25%"><img src="https://github.com/user-attachments/assets/a6753028-b951-4c40-8da6-1b573d482818" alt="Memory of Year 앨범 생성 화면" width="180" /><br/><sub><b>3. 앨범 · 사진 업로드</b></sub></td>
+    <td align="center" width="25%"><img src="https://github.com/user-attachments/assets/17f478c4-8d78-4df3-9562-41607eef195d" alt="Memory of Year 편지 작성 화면" width="180" /><br/><sub><b>4. 편지 작성</b></sub></td>
   </tr>
 </table>
 
