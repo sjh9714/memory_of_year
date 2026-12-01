@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img"><title>Memory of Year의 HTTPS · EC2 Spring API · MySQL · AWS S3 배포 경계</title><desc>프론트엔드가 HTTPS로 EC2 Spring API를 호출하면 JWT 인증을 거쳐 앨범과 편지는 MySQL에, 사진 파일은 AWS S3에 저장하고 URL을 돌려준다.</desc>
+<style>
+  .box { fill: #161b22; stroke: #8b949e; stroke-width: 1.5; }
+  .hot { fill: #3d1214; stroke: #ff7b72; stroke-width: 2; }
+  .good { fill: #12261e; stroke: #3fb950; stroke-width: 2; }
+  .accent { fill: #122138; stroke: #58a6ff; stroke-width: 1.8; }
+  .panel { fill: none; stroke: #3d444d; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .line { stroke: #8b949e; stroke-width: 1.6; fill: none; }
+  .bad { stroke: #ff7b72; stroke-width: 1.8; fill: none; }
+  .ok { stroke: #3fb950; stroke-width: 1.8; fill: none; }
+  .blue { stroke: #58a6ff; stroke-width: 1.8; fill: none; }
+  .life { stroke: #6e7681; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  text { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #e6edf3; }
+  .t { font-size: 14.5px; font-weight: 600; }
+  .s { font-size: 12px; fill: #9198a1; }
+  .h { font-size: 13.5px; font-weight: 700; }
+  .m { font-size: 11.5px; fill: #9198a1; font-family: ui-monospace, Menlo, monospace; }
+  .red { fill: #ff7b72; } .green { fill: #3fb950; } .bluet { fill: #58a6ff; }
+  .ah { fill: #8b949e; } .ahbad { fill: #ff7b72; } .ahok { fill: #3fb950; } .ahb { fill: #58a6ff; }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahbad" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahok" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ablu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahb" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="box" x="20" y="96" width="175" height="88" rx="8"/>
+<text class="t" x="107.5" y="126.0" text-anchor="middle">프론트엔드 (시연 웹)</text>
+<text class="s" x="107.5" y="145.0" text-anchor="middle">회원가입 · 로그인</text>
+<text class="s" x="107.5" y="164.0" text-anchor="middle">앨범 · 편지 · 사진</text>
+<rect class="accent" x="260" y="96" width="225" height="88" rx="8"/>
+<text class="t" x="372.5" y="126.0" text-anchor="middle">AWS EC2 · Spring API</text>
+<text class="s" x="372.5" y="145.0" text-anchor="middle">HTTPS · JWT 인증</text>
+<text class="s" x="372.5" y="164.0" text-anchor="middle">앨범 · 편지 · 사진 API</text>
+<path class="blue" d="M195 140L258 140" marker-end="url(#ablu)"/>
+<rect class="good" x="560" y="32" width="295" height="92" rx="8"/>
+<text class="t" x="707.5" y="64.0" text-anchor="middle">관계형 DB (MySQL / H2)</text>
+<text class="s" x="707.5" y="83.0" text-anchor="middle">사용자 · 앨범 · 편지 메타데이터</text>
+<text class="s" x="707.5" y="102.0" text-anchor="middle">소유권 연관 관계 저장</text>
+<rect class="good" x="560" y="156" width="295" height="92" rx="8"/>
+<text class="t" x="707.5" y="188.0" text-anchor="middle">AWS S3 (사진 스토리지)</text>
+<text class="s" x="707.5" y="207.0" text-anchor="middle">이미지 업로드 · 조회 URL 반환</text>
+<text class="s" x="707.5" y="226.0" text-anchor="middle">MockWebServer로 HTTP 경계 검증</text>
+<path class="ok" d="M485 120L558 78" marker-end="url(#ao)"/>
+<path class="ok" d="M485 160L558 202" marker-end="url(#ao)"/>
+</svg>
