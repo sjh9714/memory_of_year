@@ -25,7 +25,12 @@
 
 ## 시스템 구조
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/architecture-dark.svg"><img src="docs/assets/architecture/architecture-light.svg" alt="Memory of Year 배포 및 소유권 경계 아키텍처" width="920"/></picture>
+```mermaid
+flowchart LR
+  Client["프론트엔드 앱<br/>JWT 인증"] --> API["Spring Boot 백엔드<br/>앨범 · 사진 · 편지 API"]
+  API -->|소유권 검사 · 타인 수정 403| MySQL["MySQL<br/>회원 · 앨범 · 편지 메타데이터"]
+  API -->|HTTP PUT · ListObjects| S3["AWS S3<br/>사진 파일 저장"]
+```
 
 ## 2026년 후속 회고 및 경계 보강
 
